@@ -31,6 +31,10 @@ abstract class _$SubscriptionConfigResponsePlansInnerMetadataCWProxy {
 
   SubscriptionConfigResponsePlansInnerMetadata favoriteIpsLimit(num? favoriteIpsLimit);
 
+  SubscriptionConfigResponsePlansInnerMetadata extension_(
+    SubscriptionConfigResponsePlansInnerMetadataExtension? extension_,
+  );
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionConfigResponsePlansInnerMetadata(...).copyWith.fieldName(value)`.
@@ -51,6 +55,7 @@ abstract class _$SubscriptionConfigResponsePlansInnerMetadataCWProxy {
     String? fullPrice,
     bool? favoriteIpsAllowed,
     num? favoriteIpsLimit,
+    SubscriptionConfigResponsePlansInnerMetadataExtension? extension_,
   });
 }
 
@@ -108,6 +113,11 @@ class _$SubscriptionConfigResponsePlansInnerMetadataCWProxyImpl
   SubscriptionConfigResponsePlansInnerMetadata favoriteIpsLimit(num? favoriteIpsLimit) =>
       call(favoriteIpsLimit: favoriteIpsLimit);
 
+  @override
+  SubscriptionConfigResponsePlansInnerMetadata extension_(
+    SubscriptionConfigResponsePlansInnerMetadataExtension? extension_,
+  ) => call(extension_: extension_);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SubscriptionConfigResponsePlansInnerMetadata(...).copyWith.fieldName(value)`.
@@ -129,6 +139,7 @@ class _$SubscriptionConfigResponsePlansInnerMetadataCWProxyImpl
     Object? fullPrice = const $CopyWithPlaceholder(),
     Object? favoriteIpsAllowed = const $CopyWithPlaceholder(),
     Object? favoriteIpsLimit = const $CopyWithPlaceholder(),
+    Object? extension_ = const $CopyWithPlaceholder(),
   }) {
     return SubscriptionConfigResponsePlansInnerMetadata(
       allowedDevicesLimit: allowedDevicesLimit == const $CopyWithPlaceholder()
@@ -175,6 +186,10 @@ class _$SubscriptionConfigResponsePlansInnerMetadataCWProxyImpl
           ? _value.favoriteIpsLimit
           // ignore: cast_nullable_to_non_nullable
           : favoriteIpsLimit as num?,
+      extension_: extension_ == const $CopyWithPlaceholder()
+          ? _value.extension_
+          // ignore: cast_nullable_to_non_nullable
+          : extension_ as SubscriptionConfigResponsePlansInnerMetadataExtension?,
     );
   }
 }
@@ -210,6 +225,14 @@ SubscriptionConfigResponsePlansInnerMetadata _$SubscriptionConfigResponsePlansIn
       fullPrice: $checkedConvert('full_price', (v) => v as String?),
       favoriteIpsAllowed: $checkedConvert('favorite_ips_allowed', (v) => v as bool?),
       favoriteIpsLimit: $checkedConvert('favorite_ips_limit', (v) => v as num?),
+      extension_: $checkedConvert(
+        'extension',
+        (v) => v == null
+            ? null
+            : SubscriptionConfigResponsePlansInnerMetadataExtension.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
     );
     return val;
   },
@@ -225,6 +248,7 @@ SubscriptionConfigResponsePlansInnerMetadata _$SubscriptionConfigResponsePlansIn
     'fullPrice': 'full_price',
     'favoriteIpsAllowed': 'favorite_ips_allowed',
     'favoriteIpsLimit': 'favorite_ips_limit',
+    'extension_': 'extension',
   },
 );
 
@@ -242,4 +266,5 @@ Map<String, dynamic> _$SubscriptionConfigResponsePlansInnerMetadataToJson(
   'full_price': ?instance.fullPrice,
   'favorite_ips_allowed': ?instance.favoriteIpsAllowed,
   'favorite_ips_limit': ?instance.favoriteIpsLimit,
+  'extension': ?instance.extension_?.toJson(),
 };

@@ -46,7 +46,7 @@ class Survey {
       '{'
       r'surveyId'
       '}',
-      surveyId.toString(),
+      Uri.encodeComponent(surveyId.toString()),
     );
     final _options = Options(
       method: r'POST',

@@ -25,6 +25,7 @@ import 'package:vpn_api/src/model/country.dart';
 import 'package:vpn_api/src/model/create_apple_subscription_request.dart';
 import 'package:vpn_api/src/model/create_apple_subscription_response.dart';
 import 'package:vpn_api/src/model/create_contact_request.dart';
+import 'package:vpn_api/src/model/create_extension_response.dart';
 import 'package:vpn_api/src/model/create_generic_subscription_request.dart';
 import 'package:vpn_api/src/model/create_generic_subscription_response.dart';
 import 'package:vpn_api/src/model/create_google_subscription_request.dart';
@@ -32,6 +33,7 @@ import 'package:vpn_api/src/model/create_google_subscription_response.dart';
 import 'package:vpn_api/src/model/create_primer_subscription_request.dart';
 import 'package:vpn_api/src/model/create_primer_subscription_response.dart';
 import 'package:vpn_api/src/model/disconnect_query.dart';
+import 'package:vpn_api/src/model/extension_order_summary_response.dart';
 import 'package:vpn_api/src/model/get_location_response.dart';
 import 'package:vpn_api/src/model/get_plan_response.dart';
 import 'package:vpn_api/src/model/get_subscription_response.dart';
@@ -41,6 +43,8 @@ import 'package:vpn_api/src/model/healthcheck200_response.dart';
 import 'package:vpn_api/src/model/healthcheck_message.dart';
 import 'package:vpn_api/src/model/healthcheck_response.dart';
 import 'package:vpn_api/src/model/https_connect_request.dart';
+import 'package:vpn_api/src/model/init_extension_primer_session200_response.dart';
+import 'package:vpn_api/src/model/init_extension_primer_session_request.dart';
 import 'package:vpn_api/src/model/intercom200_response.dart';
 import 'package:vpn_api/src/model/intercom_response.dart';
 import 'package:vpn_api/src/model/invoice.dart';
@@ -83,6 +87,7 @@ import 'package:vpn_api/src/model/rate_connection_request.dart';
 import 'package:vpn_api/src/model/report_broken_node_request.dart';
 import 'package:vpn_api/src/model/request_activation200_response.dart';
 import 'package:vpn_api/src/model/request_activation_request.dart';
+import 'package:vpn_api/src/model/start_extension_primer_payment_request.dart';
 import 'package:vpn_api/src/model/submit_survey_response_request.dart';
 import 'package:vpn_api/src/model/subscribe200_response.dart';
 import 'package:vpn_api/src/model/subscribe_request.dart';
@@ -92,6 +97,8 @@ import 'package:vpn_api/src/model/subscription_config_response_plans_inner.dart'
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_extra_duration.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_interval.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata.dart';
+import 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata_extension.dart';
+import 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata_extension_duration.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_price.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_prices_inner.dart';
 import 'package:vpn_api/src/model/survey_response_answer.dart';
@@ -185,6 +192,8 @@ ReturnType deserialize<ReturnType, BaseType>(
       return CreateAppleSubscriptionResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CreateContactRequest':
       return CreateContactRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CreateExtensionResponse':
+      return CreateExtensionResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CreateGenericSubscriptionRequest':
       return CreateGenericSubscriptionRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CreateGenericSubscriptionResponse':
@@ -200,6 +209,8 @@ ReturnType deserialize<ReturnType, BaseType>(
       return CreatePrimerSubscriptionResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'DisconnectQuery':
       return DisconnectQuery.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'ExtensionOrderSummaryResponse':
+      return ExtensionOrderSummaryResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'GetLocationResponse':
       return GetLocationResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'GetPlanResponse':
@@ -219,6 +230,12 @@ ReturnType deserialize<ReturnType, BaseType>(
       return HealthcheckResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'HttpsConnectRequest':
       return HttpsConnectRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'InitExtensionPrimerSession200Response':
+      return InitExtensionPrimerSession200Response.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'InitExtensionPrimerSessionRequest':
+      return InitExtensionPrimerSessionRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'Intercom200Response':
       return Intercom200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'IntercomResponse':
@@ -305,6 +322,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return RequestActivation200Response.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'RequestActivationRequest':
       return RequestActivationRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'StartExtensionPrimerPaymentRequest':
+      return StartExtensionPrimerPaymentRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'SubmitSurveyResponseRequest':
       return SubmitSurveyResponseRequest.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'Subscribe200Response':
@@ -329,6 +349,14 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'SubscriptionConfigResponsePlansInnerMetadata':
       return SubscriptionConfigResponsePlansInnerMetadata.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'SubscriptionConfigResponsePlansInnerMetadataExtension':
+      return SubscriptionConfigResponsePlansInnerMetadataExtension.fromJson(
+        value as Map<String, dynamic>,
+      ) as ReturnType;
+    case 'SubscriptionConfigResponsePlansInnerMetadataExtensionDuration':
+      return SubscriptionConfigResponsePlansInnerMetadataExtensionDuration.fromJson(
+        value as Map<String, dynamic>,
+      ) as ReturnType;
     case 'SubscriptionConfigResponsePlansInnerPrice':
       return SubscriptionConfigResponsePlansInnerPrice.fromJson(value as Map<String, dynamic>)
           as ReturnType;

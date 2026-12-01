@@ -31,6 +31,7 @@ doc/Country.md
 doc/CreateAppleSubscriptionRequest.md
 doc/CreateAppleSubscriptionResponse.md
 doc/CreateContactRequest.md
+doc/CreateExtensionResponse.md
 doc/CreateGenericSubscriptionRequest.md
 doc/CreateGenericSubscriptionResponse.md
 doc/CreateGoogleSubscriptionRequest.md
@@ -39,6 +40,7 @@ doc/CreatePrimerSubscriptionRequest.md
 doc/CreatePrimerSubscriptionResponse.md
 doc/DisconnectQuery.md
 doc/EmailMarketing.md
+doc/ExtensionOrderSummaryResponse.md
 doc/GetLocationResponse.md
 doc/GetPlanResponse.md
 doc/GetSubscriptionResponse.md
@@ -49,6 +51,8 @@ doc/HealthcheckMessage.md
 doc/HealthcheckResponse.md
 doc/HttpsConnectRequest.md
 doc/Infrastructure.md
+doc/InitExtensionPrimerSession200Response.md
+doc/InitExtensionPrimerSessionRequest.md
 doc/Intercom.md
 doc/Intercom200Response.md
 doc/IntercomResponse.md
@@ -99,6 +103,7 @@ doc/ReportBrokenNodeRequest.md
 doc/RequestActivation200Response.md
 doc/RequestActivationRequest.md
 doc/Resume.md
+doc/StartExtensionPrimerPaymentRequest.md
 doc/SubmitSurveyResponseRequest.md
 doc/Subscribe200Response.md
 doc/SubscribeRequest.md
@@ -109,6 +114,8 @@ doc/SubscriptionConfigResponsePlansInner.md
 doc/SubscriptionConfigResponsePlansInnerExtraDuration.md
 doc/SubscriptionConfigResponsePlansInnerInterval.md
 doc/SubscriptionConfigResponsePlansInnerMetadata.md
+doc/SubscriptionConfigResponsePlansInnerMetadataExtension.md
+doc/SubscriptionConfigResponsePlansInnerMetadataExtensionDuration.md
 doc/SubscriptionConfigResponsePlansInnerPrice.md
 doc/SubscriptionConfigResponsePlansInnerPricesInner.md
 doc/Survey.md
@@ -175,6 +182,7 @@ lib/src/model/country.dart
 lib/src/model/create_apple_subscription_request.dart
 lib/src/model/create_apple_subscription_response.dart
 lib/src/model/create_contact_request.dart
+lib/src/model/create_extension_response.dart
 lib/src/model/create_generic_subscription_request.dart
 lib/src/model/create_generic_subscription_response.dart
 lib/src/model/create_google_subscription_request.dart
@@ -182,6 +190,7 @@ lib/src/model/create_google_subscription_response.dart
 lib/src/model/create_primer_subscription_request.dart
 lib/src/model/create_primer_subscription_response.dart
 lib/src/model/disconnect_query.dart
+lib/src/model/extension_order_summary_response.dart
 lib/src/model/get_location_response.dart
 lib/src/model/get_plan_response.dart
 lib/src/model/get_subscription_response.dart
@@ -191,6 +200,8 @@ lib/src/model/healthcheck200_response.dart
 lib/src/model/healthcheck_message.dart
 lib/src/model/healthcheck_response.dart
 lib/src/model/https_connect_request.dart
+lib/src/model/init_extension_primer_session200_response.dart
+lib/src/model/init_extension_primer_session_request.dart
 lib/src/model/intercom200_response.dart
 lib/src/model/intercom_response.dart
 lib/src/model/invoice.dart
@@ -234,6 +245,7 @@ lib/src/model/rate_connection_request.dart
 lib/src/model/report_broken_node_request.dart
 lib/src/model/request_activation200_response.dart
 lib/src/model/request_activation_request.dart
+lib/src/model/start_extension_primer_payment_request.dart
 lib/src/model/submit_survey_response_request.dart
 lib/src/model/subscribe200_response.dart
 lib/src/model/subscribe_request.dart
@@ -243,6 +255,8 @@ lib/src/model/subscription_config_response_plans_inner.dart
 lib/src/model/subscription_config_response_plans_inner_extra_duration.dart
 lib/src/model/subscription_config_response_plans_inner_interval.dart
 lib/src/model/subscription_config_response_plans_inner_metadata.dart
+lib/src/model/subscription_config_response_plans_inner_metadata_extension.dart
+lib/src/model/subscription_config_response_plans_inner_metadata_extension_duration.dart
 lib/src/model/subscription_config_response_plans_inner_price.dart
 lib/src/model/subscription_config_response_plans_inner_prices_inner.dart
 lib/src/model/survey_response_answer.dart

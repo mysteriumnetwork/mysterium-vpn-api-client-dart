@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata_extension.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -39,6 +40,8 @@ class SubscriptionConfigResponsePlansInnerMetadata {
     this.favoriteIpsAllowed,
 
     this.favoriteIpsLimit,
+
+    this.extension_,
   });
 
   @JsonKey(name: r'allowed_devices_limit', required: false, includeIfNull: false)
@@ -74,6 +77,9 @@ class SubscriptionConfigResponsePlansInnerMetadata {
   @JsonKey(name: r'favorite_ips_limit', required: false, includeIfNull: false)
   final num? favoriteIpsLimit;
 
+  @JsonKey(name: r'extension', required: false, includeIfNull: false)
+  final SubscriptionConfigResponsePlansInnerMetadataExtension? extension_;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -88,7 +94,8 @@ class SubscriptionConfigResponsePlansInnerMetadata {
           other.discountAmount == discountAmount &&
           other.fullPrice == fullPrice &&
           other.favoriteIpsAllowed == favoriteIpsAllowed &&
-          other.favoriteIpsLimit == favoriteIpsLimit;
+          other.favoriteIpsLimit == favoriteIpsLimit &&
+          other.extension_ == extension_;
 
   @override
   int get hashCode =>
@@ -102,7 +109,8 @@ class SubscriptionConfigResponsePlansInnerMetadata {
       (discountAmount == null ? 0 : discountAmount.hashCode) +
       (fullPrice == null ? 0 : fullPrice.hashCode) +
       (favoriteIpsAllowed == null ? 0 : favoriteIpsAllowed.hashCode) +
-      (favoriteIpsLimit == null ? 0 : favoriteIpsLimit.hashCode);
+      (favoriteIpsLimit == null ? 0 : favoriteIpsLimit.hashCode) +
+      (extension_ == null ? 0 : extension_.hashCode);
 
   factory SubscriptionConfigResponsePlansInnerMetadata.fromJson(Map<String, dynamic> json) =>
       _$SubscriptionConfigResponsePlansInnerMetadataFromJson(json);
