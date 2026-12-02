@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **expired** | **bool** |  | 
 **recurring** | **bool** |  | 
 **pauseAllowed** | **bool** |  | 
+**extensionEligible** | **bool** |  | 
 **subscriptionId** | **String** |  | 
 **orderCurrency** | **String** |  | [optional] 
 **orderNetAmount** | **String** |  | [optional] 

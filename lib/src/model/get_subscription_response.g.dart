@@ -33,6 +33,8 @@ abstract class _$GetSubscriptionResponseCWProxy {
 
   GetSubscriptionResponse pauseAllowed(bool pauseAllowed);
 
+  GetSubscriptionResponse extensionEligible(bool extensionEligible);
+
   GetSubscriptionResponse subscriptionId(String subscriptionId);
 
   GetSubscriptionResponse orderCurrency(String? orderCurrency);
@@ -75,6 +77,7 @@ abstract class _$GetSubscriptionResponseCWProxy {
     bool expired,
     bool recurring,
     bool pauseAllowed,
+    bool extensionEligible,
     String subscriptionId,
     String? orderCurrency,
     String? orderNetAmount,
@@ -133,6 +136,10 @@ class _$GetSubscriptionResponseCWProxyImpl implements _$GetSubscriptionResponseC
   GetSubscriptionResponse pauseAllowed(bool pauseAllowed) => call(pauseAllowed: pauseAllowed);
 
   @override
+  GetSubscriptionResponse extensionEligible(bool extensionEligible) =>
+      call(extensionEligible: extensionEligible);
+
+  @override
   GetSubscriptionResponse subscriptionId(String subscriptionId) =>
       call(subscriptionId: subscriptionId);
 
@@ -189,6 +196,7 @@ class _$GetSubscriptionResponseCWProxyImpl implements _$GetSubscriptionResponseC
     Object? expired = const $CopyWithPlaceholder(),
     Object? recurring = const $CopyWithPlaceholder(),
     Object? pauseAllowed = const $CopyWithPlaceholder(),
+    Object? extensionEligible = const $CopyWithPlaceholder(),
     Object? subscriptionId = const $CopyWithPlaceholder(),
     Object? orderCurrency = const $CopyWithPlaceholder(),
     Object? orderNetAmount = const $CopyWithPlaceholder(),
@@ -251,6 +259,11 @@ class _$GetSubscriptionResponseCWProxyImpl implements _$GetSubscriptionResponseC
           ? _value.pauseAllowed
           // ignore: cast_nullable_to_non_nullable
           : pauseAllowed as bool,
+      extensionEligible:
+          extensionEligible == const $CopyWithPlaceholder() || extensionEligible == null
+          ? _value.extensionEligible
+          // ignore: cast_nullable_to_non_nullable
+          : extensionEligible as bool,
       subscriptionId: subscriptionId == const $CopyWithPlaceholder() || subscriptionId == null
           ? _value.subscriptionId
           // ignore: cast_nullable_to_non_nullable
@@ -312,6 +325,7 @@ GetSubscriptionResponse _$GetSubscriptionResponseFromJson(
         'expired',
         'recurring',
         'pause_allowed',
+        'extension_eligible',
         'subscription_id',
         'duration',
       ],
@@ -342,6 +356,7 @@ GetSubscriptionResponse _$GetSubscriptionResponseFromJson(
       expired: $checkedConvert('expired', (v) => v as bool),
       recurring: $checkedConvert('recurring', (v) => v as bool),
       pauseAllowed: $checkedConvert('pause_allowed', (v) => v as bool),
+      extensionEligible: $checkedConvert('extension_eligible', (v) => v as bool),
       subscriptionId: $checkedConvert('subscription_id', (v) => v as String),
       orderCurrency: $checkedConvert('order_currency', (v) => v as String?),
       orderNetAmount: $checkedConvert('order_net_amount', (v) => v as String?),
@@ -380,6 +395,7 @@ GetSubscriptionResponse _$GetSubscriptionResponseFromJson(
     'storePlanId': 'store_plan_id',
     'portalUrl': 'portal_url',
     'pauseAllowed': 'pause_allowed',
+    'extensionEligible': 'extension_eligible',
     'subscriptionId': 'subscription_id',
     'orderCurrency': 'order_currency',
     'orderNetAmount': 'order_net_amount',
@@ -405,6 +421,7 @@ Map<String, dynamic> _$GetSubscriptionResponseToJson(GetSubscriptionResponse ins
       'expired': instance.expired,
       'recurring': instance.recurring,
       'pause_allowed': instance.pauseAllowed,
+      'extension_eligible': instance.extensionEligible,
       'subscription_id': instance.subscriptionId,
       'order_currency': ?instance.orderCurrency,
       'order_net_amount': ?instance.orderNetAmount,

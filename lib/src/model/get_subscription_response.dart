@@ -47,6 +47,8 @@ class GetSubscriptionResponse {
 
     required this.pauseAllowed,
 
+    required this.extensionEligible,
+
     required this.subscriptionId,
 
     this.orderCurrency,
@@ -103,6 +105,9 @@ class GetSubscriptionResponse {
   @JsonKey(name: r'pause_allowed', required: true, includeIfNull: false)
   final bool pauseAllowed;
 
+  @JsonKey(name: r'extension_eligible', required: true, includeIfNull: false)
+  final bool extensionEligible;
+
   @JsonKey(name: r'subscription_id', required: true, includeIfNull: false)
   final String subscriptionId;
 
@@ -144,6 +149,7 @@ class GetSubscriptionResponse {
           other.expired == expired &&
           other.recurring == recurring &&
           other.pauseAllowed == pauseAllowed &&
+          other.extensionEligible == extensionEligible &&
           other.subscriptionId == subscriptionId &&
           other.orderCurrency == orderCurrency &&
           other.orderNetAmount == orderNetAmount &&
@@ -168,6 +174,7 @@ class GetSubscriptionResponse {
       expired.hashCode +
       recurring.hashCode +
       pauseAllowed.hashCode +
+      extensionEligible.hashCode +
       subscriptionId.hashCode +
       (orderCurrency == null ? 0 : orderCurrency.hashCode) +
       (orderNetAmount == null ? 0 : orderNetAmount.hashCode) +
