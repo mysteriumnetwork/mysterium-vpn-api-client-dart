@@ -25,6 +25,8 @@ abstract class _$PlanMetadataCWProxy {
 
   PlanMetadata fullPrice(String? fullPrice);
 
+  PlanMetadata extension_(SubscriptionConfigResponsePlansInnerMetadataExtension? extension_);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PlanMetadata(...).copyWith.fieldName(value)`.
@@ -43,6 +45,7 @@ abstract class _$PlanMetadataCWProxy {
     String? serverCount,
     num? discountAmount,
     String? fullPrice,
+    SubscriptionConfigResponsePlansInnerMetadataExtension? extension_,
   });
 }
 
@@ -85,6 +88,10 @@ class _$PlanMetadataCWProxyImpl implements _$PlanMetadataCWProxy {
   @override
   PlanMetadata fullPrice(String? fullPrice) => call(fullPrice: fullPrice);
 
+  @override
+  PlanMetadata extension_(SubscriptionConfigResponsePlansInnerMetadataExtension? extension_) =>
+      call(extension_: extension_);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `PlanMetadata(...).copyWith.fieldName(value)`.
@@ -104,6 +111,7 @@ class _$PlanMetadataCWProxyImpl implements _$PlanMetadataCWProxy {
     Object? serverCount = const $CopyWithPlaceholder(),
     Object? discountAmount = const $CopyWithPlaceholder(),
     Object? fullPrice = const $CopyWithPlaceholder(),
+    Object? extension_ = const $CopyWithPlaceholder(),
   }) {
     return PlanMetadata(
       allowedDevicesLimit: allowedDevicesLimit == const $CopyWithPlaceholder()
@@ -142,6 +150,10 @@ class _$PlanMetadataCWProxyImpl implements _$PlanMetadataCWProxy {
           ? _value.fullPrice
           // ignore: cast_nullable_to_non_nullable
           : fullPrice as String?,
+      extension_: extension_ == const $CopyWithPlaceholder()
+          ? _value.extension_
+          // ignore: cast_nullable_to_non_nullable
+          : extension_ as SubscriptionConfigResponsePlansInnerMetadataExtension?,
     );
   }
 }
@@ -171,6 +183,14 @@ PlanMetadata _$PlanMetadataFromJson(Map<String, dynamic> json) => $checkedCreate
       serverCount: $checkedConvert('server_count', (v) => v as String?),
       discountAmount: $checkedConvert('discount_amount', (v) => v as num?),
       fullPrice: $checkedConvert('full_price', (v) => v as String?),
+      extension_: $checkedConvert(
+        'extension',
+        (v) => v == null
+            ? null
+            : SubscriptionConfigResponsePlansInnerMetadataExtension.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
     );
     return val;
   },
@@ -184,6 +204,7 @@ PlanMetadata _$PlanMetadataFromJson(Map<String, dynamic> json) => $checkedCreate
     'serverCount': 'server_count',
     'discountAmount': 'discount_amount',
     'fullPrice': 'full_price',
+    'extension_': 'extension',
   },
 );
 
@@ -197,4 +218,5 @@ Map<String, dynamic> _$PlanMetadataToJson(PlanMetadata instance) => <String, dyn
   'server_count': ?instance.serverCount,
   'discount_amount': ?instance.discountAmount,
   'full_price': ?instance.fullPrice,
+  'extension': ?instance.extension_?.toJson(),
 };

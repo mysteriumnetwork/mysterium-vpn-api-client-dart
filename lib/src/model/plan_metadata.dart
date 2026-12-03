@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata_extension.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -35,6 +36,8 @@ class PlanMetadata {
     this.discountAmount,
 
     this.fullPrice,
+
+    this.extension_,
   });
 
   @JsonKey(name: r'allowed_devices_limit', required: false, includeIfNull: false)
@@ -64,6 +67,9 @@ class PlanMetadata {
   @JsonKey(name: r'full_price', required: false, includeIfNull: false)
   final String? fullPrice;
 
+  @JsonKey(name: r'extension', required: false, includeIfNull: false)
+  final SubscriptionConfigResponsePlansInnerMetadataExtension? extension_;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -76,7 +82,8 @@ class PlanMetadata {
           other.countryCount == countryCount &&
           other.serverCount == serverCount &&
           other.discountAmount == discountAmount &&
-          other.fullPrice == fullPrice;
+          other.fullPrice == fullPrice &&
+          other.extension_ == extension_;
 
   @override
   int get hashCode =>
@@ -88,7 +95,8 @@ class PlanMetadata {
       (countryCount == null ? 0 : countryCount.hashCode) +
       (serverCount == null ? 0 : serverCount.hashCode) +
       (discountAmount == null ? 0 : discountAmount.hashCode) +
-      (fullPrice == null ? 0 : fullPrice.hashCode);
+      (fullPrice == null ? 0 : fullPrice.hashCode) +
+      (extension_ == null ? 0 : extension_.hashCode);
 
   factory PlanMetadata.fromJson(Map<String, dynamic> json) => _$PlanMetadataFromJson(json);
 
