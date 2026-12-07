@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **paused** | **bool** |  | 
 **expired** | **bool** |  | 
 **recurring** | **bool** |  | 
+**canceled** | **bool** |  | 
 **pauseAllowed** | **bool** |  | 
 **extensionEligible** | **bool** |  | 
 **subscriptionId** | **String** |  | 
