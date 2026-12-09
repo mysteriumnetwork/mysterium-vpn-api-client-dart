@@ -35,6 +35,8 @@ class OpenVpnConnectResponse {
     this.country,
 
     this.city,
+
+    this.uniqueIpsTtl,
   });
 
   /// Unique identifier of prepared connection
@@ -69,6 +71,10 @@ class OpenVpnConnectResponse {
   @JsonKey(name: r'city', required: false, includeIfNull: false)
   final String? city;
 
+  /// Seconds until another unique IP can be requested. Above 0 only when the unique IP limit is reached
+  @JsonKey(name: r'unique_ips_ttl', required: false, includeIfNull: false)
+  final int? uniqueIpsTtl;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -81,7 +87,8 @@ class OpenVpnConnectResponse {
           other.limitExceeded == limitExceeded &&
           other.ipType == ipType &&
           other.country == country &&
-          other.city == city;
+          other.city == city &&
+          other.uniqueIpsTtl == uniqueIpsTtl;
 
   @override
   int get hashCode =>
@@ -93,7 +100,8 @@ class OpenVpnConnectResponse {
       (limitExceeded == null ? 0 : limitExceeded.hashCode) +
       (ipType == null ? 0 : ipType.hashCode) +
       (country == null ? 0 : country.hashCode) +
-      (city == null ? 0 : city.hashCode);
+      (city == null ? 0 : city.hashCode) +
+      (uniqueIpsTtl == null ? 0 : uniqueIpsTtl.hashCode);
 
   factory OpenVpnConnectResponse.fromJson(Map<String, dynamic> json) =>
       _$OpenVpnConnectResponseFromJson(json);

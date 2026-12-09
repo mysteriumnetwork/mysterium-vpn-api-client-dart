@@ -95,6 +95,7 @@ import 'package:vpn_api/src/model/subscription_config_response.dart';
 import 'package:vpn_api/src/model/subscription_config_response_gateways_inner.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_extra_duration.dart';
+import 'package:vpn_api/src/model/subscription_config_response_plans_inner_gateway_info_inner.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_interval.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata_extension.dart';
@@ -341,6 +342,10 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'SubscriptionConfigResponsePlansInnerExtraDuration':
       return SubscriptionConfigResponsePlansInnerExtraDuration.fromJson(
+        value as Map<String, dynamic>,
+      ) as ReturnType;
+    case 'SubscriptionConfigResponsePlansInnerGatewayInfoInner':
+      return SubscriptionConfigResponsePlansInnerGatewayInfoInner.fromJson(
         value as Map<String, dynamic>,
       ) as ReturnType;
     case 'SubscriptionConfigResponsePlansInnerInterval':

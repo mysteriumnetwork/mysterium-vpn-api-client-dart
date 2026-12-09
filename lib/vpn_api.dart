@@ -122,6 +122,7 @@ export 'package:vpn_api/src/model/subscription_config_response.dart';
 export 'package:vpn_api/src/model/subscription_config_response_gateways_inner.dart';
 export 'package:vpn_api/src/model/subscription_config_response_plans_inner.dart';
 export 'package:vpn_api/src/model/subscription_config_response_plans_inner_extra_duration.dart';
+export 'package:vpn_api/src/model/subscription_config_response_plans_inner_gateway_info_inner.dart';
 export 'package:vpn_api/src/model/subscription_config_response_plans_inner_interval.dart';
 export 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata.dart';
 export 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata_extension.dart';

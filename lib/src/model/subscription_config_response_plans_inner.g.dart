@@ -23,6 +23,10 @@ abstract class _$SubscriptionConfigResponsePlansInnerCWProxy {
     List<SubscriptionConfigResponsePlansInnerPricesInner> prices,
   );
 
+  SubscriptionConfigResponsePlansInner gatewayInfo(
+    List<SubscriptionConfigResponsePlansInnerGatewayInfoInner> gatewayInfo,
+  );
+
   SubscriptionConfigResponsePlansInner supportedGateways(List<String> supportedGateways);
 
   SubscriptionConfigResponsePlansInner extraDuration(
@@ -48,6 +52,7 @@ abstract class _$SubscriptionConfigResponsePlansInnerCWProxy {
     SubscriptionConfigResponsePlansInnerInterval interval,
     SubscriptionConfigResponsePlansInnerPrice price,
     List<SubscriptionConfigResponsePlansInnerPricesInner> prices,
+    List<SubscriptionConfigResponsePlansInnerGatewayInfoInner> gatewayInfo,
     List<String> supportedGateways,
     SubscriptionConfigResponsePlansInnerExtraDuration? extraDuration,
     SubscriptionConfigResponsePlansInnerMetadata metadata,
@@ -88,6 +93,11 @@ class _$SubscriptionConfigResponsePlansInnerCWProxyImpl
   ) => call(prices: prices);
 
   @override
+  SubscriptionConfigResponsePlansInner gatewayInfo(
+    List<SubscriptionConfigResponsePlansInnerGatewayInfoInner> gatewayInfo,
+  ) => call(gatewayInfo: gatewayInfo);
+
+  @override
   SubscriptionConfigResponsePlansInner supportedGateways(List<String> supportedGateways) =>
       call(supportedGateways: supportedGateways);
 
@@ -117,6 +127,7 @@ class _$SubscriptionConfigResponsePlansInnerCWProxyImpl
     Object? interval = const $CopyWithPlaceholder(),
     Object? price = const $CopyWithPlaceholder(),
     Object? prices = const $CopyWithPlaceholder(),
+    Object? gatewayInfo = const $CopyWithPlaceholder(),
     Object? supportedGateways = const $CopyWithPlaceholder(),
     Object? extraDuration = const $CopyWithPlaceholder(),
     Object? metadata = const $CopyWithPlaceholder(),
@@ -146,6 +157,10 @@ class _$SubscriptionConfigResponsePlansInnerCWProxyImpl
           ? _value.prices
           // ignore: cast_nullable_to_non_nullable
           : prices as List<SubscriptionConfigResponsePlansInnerPricesInner>,
+      gatewayInfo: gatewayInfo == const $CopyWithPlaceholder() || gatewayInfo == null
+          ? _value.gatewayInfo
+          // ignore: cast_nullable_to_non_nullable
+          : gatewayInfo as List<SubscriptionConfigResponsePlansInnerGatewayInfoInner>,
       supportedGateways:
           supportedGateways == const $CopyWithPlaceholder() || supportedGateways == null
           ? _value.supportedGateways
@@ -183,7 +198,15 @@ SubscriptionConfigResponsePlansInner _$SubscriptionConfigResponsePlansInnerFromJ
   ($checkedConvert) {
     $checkKeys(
       json,
-      requiredKeys: const ['id', 'interval', 'price', 'prices', 'supported_gateways', 'metadata'],
+      requiredKeys: const [
+        'id',
+        'interval',
+        'price',
+        'prices',
+        'gateway_info',
+        'supported_gateways',
+        'metadata',
+      ],
     );
     final val = SubscriptionConfigResponsePlansInner(
       id: $checkedConvert('id', (v) => v as String),
@@ -202,6 +225,16 @@ SubscriptionConfigResponsePlansInner _$SubscriptionConfigResponsePlansInnerFromJ
         (v) => (v as List<dynamic>)
             .map(
               (e) => SubscriptionConfigResponsePlansInnerPricesInner.fromJson(
+                e as Map<String, dynamic>,
+              ),
+            )
+            .toList(),
+      ),
+      gatewayInfo: $checkedConvert(
+        'gateway_info',
+        (v) => (v as List<dynamic>)
+            .map(
+              (e) => SubscriptionConfigResponsePlansInnerGatewayInfoInner.fromJson(
                 e as Map<String, dynamic>,
               ),
             )
@@ -227,6 +260,7 @@ SubscriptionConfigResponsePlansInner _$SubscriptionConfigResponsePlansInnerFromJ
   fieldKeyMap: const {
     'appleProductId': 'apple_product_id',
     'googleProductId': 'google_product_id',
+    'gatewayInfo': 'gateway_info',
     'supportedGateways': 'supported_gateways',
     'extraDuration': 'extra_duration',
   },
@@ -241,6 +275,7 @@ Map<String, dynamic> _$SubscriptionConfigResponsePlansInnerToJson(
   'interval': instance.interval.toJson(),
   'price': instance.price.toJson(),
   'prices': instance.prices.map((e) => e.toJson()).toList(),
+  'gateway_info': instance.gatewayInfo.map((e) => e.toJson()).toList(),
   'supported_gateways': instance.supportedGateways,
   'extra_duration': ?instance.extraDuration?.toJson(),
   'metadata': instance.metadata.toJson(),

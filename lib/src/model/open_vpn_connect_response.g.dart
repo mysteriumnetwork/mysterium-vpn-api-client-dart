@@ -25,6 +25,8 @@ abstract class _$OpenVpnConnectResponseCWProxy {
 
   OpenVpnConnectResponse city(String? city);
 
+  OpenVpnConnectResponse uniqueIpsTtl(int? uniqueIpsTtl);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `OpenVpnConnectResponse(...).copyWith.fieldName(value)`.
@@ -43,6 +45,7 @@ abstract class _$OpenVpnConnectResponseCWProxy {
     String? ipType,
     String? country,
     String? city,
+    int? uniqueIpsTtl,
   });
 }
 
@@ -80,6 +83,9 @@ class _$OpenVpnConnectResponseCWProxyImpl implements _$OpenVpnConnectResponseCWP
   @override
   OpenVpnConnectResponse city(String? city) => call(city: city);
 
+  @override
+  OpenVpnConnectResponse uniqueIpsTtl(int? uniqueIpsTtl) => call(uniqueIpsTtl: uniqueIpsTtl);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `OpenVpnConnectResponse(...).copyWith.fieldName(value)`.
@@ -99,6 +105,7 @@ class _$OpenVpnConnectResponseCWProxyImpl implements _$OpenVpnConnectResponseCWP
     Object? ipType = const $CopyWithPlaceholder(),
     Object? country = const $CopyWithPlaceholder(),
     Object? city = const $CopyWithPlaceholder(),
+    Object? uniqueIpsTtl = const $CopyWithPlaceholder(),
   }) {
     return OpenVpnConnectResponse(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -137,6 +144,10 @@ class _$OpenVpnConnectResponseCWProxyImpl implements _$OpenVpnConnectResponseCWP
           ? _value.city
           // ignore: cast_nullable_to_non_nullable
           : city as String?,
+      uniqueIpsTtl: uniqueIpsTtl == const $CopyWithPlaceholder()
+          ? _value.uniqueIpsTtl
+          // ignore: cast_nullable_to_non_nullable
+          : uniqueIpsTtl as int?,
     );
   }
 }
@@ -168,6 +179,7 @@ OpenVpnConnectResponse _$OpenVpnConnectResponseFromJson(Map<String, dynamic> jso
           ipType: $checkedConvert('ip_type', (v) => v as String?),
           country: $checkedConvert('country', (v) => v as String?),
           city: $checkedConvert('city', (v) => v as String?),
+          uniqueIpsTtl: $checkedConvert('unique_ips_ttl', (v) => (v as num?)?.toInt()),
         );
         return val;
       },
@@ -177,6 +189,7 @@ OpenVpnConnectResponse _$OpenVpnConnectResponseFromJson(Map<String, dynamic> jso
         'exitIp': 'exit_ip',
         'limitExceeded': 'limit_exceeded',
         'ipType': 'ip_type',
+        'uniqueIpsTtl': 'unique_ips_ttl',
       },
     );
 
@@ -191,4 +204,5 @@ Map<String, dynamic> _$OpenVpnConnectResponseToJson(OpenVpnConnectResponse insta
       'ip_type': ?instance.ipType,
       'country': ?instance.country,
       'city': ?instance.city,
+      'unique_ips_ttl': ?instance.uniqueIpsTtl,
     };

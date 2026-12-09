@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **interval** | [**SubscriptionConfigResponsePlansInnerInterval**](SubscriptionConfigResponsePlansInnerInterval.md) |  | 
 **price** | [**SubscriptionConfigResponsePlansInnerPrice**](SubscriptionConfigResponsePlansInnerPrice.md) |  | 
 **prices** | [**List&lt;SubscriptionConfigResponsePlansInnerPricesInner&gt;**](SubscriptionConfigResponsePlansInnerPricesInner.md) |  | 
+**gatewayInfo** | [**List&lt;SubscriptionConfigResponsePlansInnerGatewayInfoInner&gt;**](SubscriptionConfigResponsePlansInnerGatewayInfoInner.md) |  | 
 **supportedGateways** | **List&lt;String&gt;** |  | 
 **extraDuration** | [**SubscriptionConfigResponsePlansInnerExtraDuration**](SubscriptionConfigResponsePlansInnerExtraDuration.md) |  | [optional] 
 **metadata** | [**SubscriptionConfigResponsePlansInnerMetadata**](SubscriptionConfigResponsePlansInnerMetadata.md) |  | 

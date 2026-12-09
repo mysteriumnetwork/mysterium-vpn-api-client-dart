@@ -7,6 +7,7 @@ import 'package:vpn_api/src/model/subscription_config_response_plans_inner_extra
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_interval.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_price.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_prices_inner.dart';
+import 'package:vpn_api/src/model/subscription_config_response_plans_inner_gateway_info_inner.dart';
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_metadata.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -35,6 +36,8 @@ class SubscriptionConfigResponsePlansInner {
 
     required this.prices,
 
+    required this.gatewayInfo,
+
     required this.supportedGateways,
 
     this.extraDuration,
@@ -60,6 +63,9 @@ class SubscriptionConfigResponsePlansInner {
   @JsonKey(name: r'prices', required: true, includeIfNull: false)
   final List<SubscriptionConfigResponsePlansInnerPricesInner> prices;
 
+  @JsonKey(name: r'gateway_info', required: true, includeIfNull: false)
+  final List<SubscriptionConfigResponsePlansInnerGatewayInfoInner> gatewayInfo;
+
   @JsonKey(name: r'supported_gateways', required: true, includeIfNull: false)
   final List<String> supportedGateways;
 
@@ -79,6 +85,7 @@ class SubscriptionConfigResponsePlansInner {
           other.interval == interval &&
           other.price == price &&
           other.prices == prices &&
+          other.gatewayInfo == gatewayInfo &&
           other.supportedGateways == supportedGateways &&
           other.extraDuration == extraDuration &&
           other.metadata == metadata;
@@ -91,6 +98,7 @@ class SubscriptionConfigResponsePlansInner {
       interval.hashCode +
       price.hashCode +
       prices.hashCode +
+      gatewayInfo.hashCode +
       supportedGateways.hashCode +
       (extraDuration == null ? 0 : extraDuration.hashCode) +
       metadata.hashCode;

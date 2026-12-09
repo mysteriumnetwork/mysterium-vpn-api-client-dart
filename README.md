@@ -225,6 +225,7 @@ Class | Method | HTTP request | Description
  - [SubscriptionConfigResponseGatewaysInner](doc/SubscriptionConfigResponseGatewaysInner.md)
  - [SubscriptionConfigResponsePlansInner](doc/SubscriptionConfigResponsePlansInner.md)
  - [SubscriptionConfigResponsePlansInnerExtraDuration](doc/SubscriptionConfigResponsePlansInnerExtraDuration.md)
+ - [SubscriptionConfigResponsePlansInnerGatewayInfoInner](doc/SubscriptionConfigResponsePlansInnerGatewayInfoInner.md)
  - [SubscriptionConfigResponsePlansInnerInterval](doc/SubscriptionConfigResponsePlansInnerInterval.md)
  - [SubscriptionConfigResponsePlansInnerMetadata](doc/SubscriptionConfigResponsePlansInnerMetadata.md)
  - [SubscriptionConfigResponsePlansInnerMetadataExtension](doc/SubscriptionConfigResponsePlansInnerMetadataExtension.md)

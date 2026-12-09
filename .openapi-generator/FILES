@@ -112,6 +112,7 @@ doc/SubscriptionConfigResponse.md
 doc/SubscriptionConfigResponseGatewaysInner.md
 doc/SubscriptionConfigResponsePlansInner.md
 doc/SubscriptionConfigResponsePlansInnerExtraDuration.md
+doc/SubscriptionConfigResponsePlansInnerGatewayInfoInner.md
 doc/SubscriptionConfigResponsePlansInnerInterval.md
 doc/SubscriptionConfigResponsePlansInnerMetadata.md
 doc/SubscriptionConfigResponsePlansInnerMetadataExtension.md
@@ -253,6 +254,7 @@ lib/src/model/subscription_config_response.dart
 lib/src/model/subscription_config_response_gateways_inner.dart
 lib/src/model/subscription_config_response_plans_inner.dart
 lib/src/model/subscription_config_response_plans_inner_extra_duration.dart
+lib/src/model/subscription_config_response_plans_inner_gateway_info_inner.dart
 lib/src/model/subscription_config_response_plans_inner_interval.dart
 lib/src/model/subscription_config_response_plans_inner_metadata.dart
 lib/src/model/subscription_config_response_plans_inner_metadata_extension.dart
