@@ -64,6 +64,7 @@ export 'package:vpn_api/src/model/get_location_response.dart';
 export 'package:vpn_api/src/model/get_plan_response.dart';
 export 'package:vpn_api/src/model/get_subscription_response.dart';
 export 'package:vpn_api/src/model/get_subscription_response_duration.dart';
+export 'package:vpn_api/src/model/get_subscription_response_extension_details.dart';
 export 'package:vpn_api/src/model/get_subscription_response_order_summary.dart';
 export 'package:vpn_api/src/model/healthcheck200_response.dart';
 export 'package:vpn_api/src/model/healthcheck_message.dart';

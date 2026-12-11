@@ -167,6 +167,7 @@ Class | Method | HTTP request | Description
  - [GetPlanResponse](doc/GetPlanResponse.md)
  - [GetSubscriptionResponse](doc/GetSubscriptionResponse.md)
  - [GetSubscriptionResponseDuration](doc/GetSubscriptionResponseDuration.md)
+ - [GetSubscriptionResponseExtensionDetails](doc/GetSubscriptionResponseExtensionDetails.md)
  - [GetSubscriptionResponseOrderSummary](doc/GetSubscriptionResponseOrderSummary.md)
  - [Healthcheck200Response](doc/Healthcheck200Response.md)
  - [HealthcheckMessage](doc/HealthcheckMessage.md)

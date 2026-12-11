@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **canceled** | **bool** |  | 
 **pauseAllowed** | **bool** |  | 
 **extensionEligible** | **bool** |  | 
+**extensionDetails** | [**GetSubscriptionResponseExtensionDetails**](GetSubscriptionResponseExtensionDetails.md) |  | [optional] 
 **subscriptionId** | **String** |  | 
 **orderCurrency** | **String** |  | [optional] 
 **orderNetAmount** | **String** |  | [optional] 

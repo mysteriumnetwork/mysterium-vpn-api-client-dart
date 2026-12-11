@@ -38,6 +38,7 @@ import 'package:vpn_api/src/model/get_location_response.dart';
 import 'package:vpn_api/src/model/get_plan_response.dart';
 import 'package:vpn_api/src/model/get_subscription_response.dart';
 import 'package:vpn_api/src/model/get_subscription_response_duration.dart';
+import 'package:vpn_api/src/model/get_subscription_response_extension_details.dart';
 import 'package:vpn_api/src/model/get_subscription_response_order_summary.dart';
 import 'package:vpn_api/src/model/healthcheck200_response.dart';
 import 'package:vpn_api/src/model/healthcheck_message.dart';
@@ -220,6 +221,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return GetSubscriptionResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'GetSubscriptionResponseDuration':
       return GetSubscriptionResponseDuration.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'GetSubscriptionResponseExtensionDetails':
+      return GetSubscriptionResponseExtensionDetails.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'GetSubscriptionResponseOrderSummary':
       return GetSubscriptionResponseOrderSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;

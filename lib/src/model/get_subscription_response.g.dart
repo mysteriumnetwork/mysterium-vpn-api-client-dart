@@ -37,6 +37,10 @@ abstract class _$GetSubscriptionResponseCWProxy {
 
   GetSubscriptionResponse extensionEligible(bool extensionEligible);
 
+  GetSubscriptionResponse extensionDetails(
+    GetSubscriptionResponseExtensionDetails? extensionDetails,
+  );
+
   GetSubscriptionResponse subscriptionId(String subscriptionId);
 
   GetSubscriptionResponse orderCurrency(String? orderCurrency);
@@ -81,6 +85,7 @@ abstract class _$GetSubscriptionResponseCWProxy {
     bool canceled,
     bool pauseAllowed,
     bool extensionEligible,
+    GetSubscriptionResponseExtensionDetails? extensionDetails,
     String subscriptionId,
     String? orderCurrency,
     String? orderNetAmount,
@@ -146,6 +151,11 @@ class _$GetSubscriptionResponseCWProxyImpl implements _$GetSubscriptionResponseC
       call(extensionEligible: extensionEligible);
 
   @override
+  GetSubscriptionResponse extensionDetails(
+    GetSubscriptionResponseExtensionDetails? extensionDetails,
+  ) => call(extensionDetails: extensionDetails);
+
+  @override
   GetSubscriptionResponse subscriptionId(String subscriptionId) =>
       call(subscriptionId: subscriptionId);
 
@@ -204,6 +214,7 @@ class _$GetSubscriptionResponseCWProxyImpl implements _$GetSubscriptionResponseC
     Object? canceled = const $CopyWithPlaceholder(),
     Object? pauseAllowed = const $CopyWithPlaceholder(),
     Object? extensionEligible = const $CopyWithPlaceholder(),
+    Object? extensionDetails = const $CopyWithPlaceholder(),
     Object? subscriptionId = const $CopyWithPlaceholder(),
     Object? orderCurrency = const $CopyWithPlaceholder(),
     Object? orderNetAmount = const $CopyWithPlaceholder(),
@@ -275,6 +286,10 @@ class _$GetSubscriptionResponseCWProxyImpl implements _$GetSubscriptionResponseC
           ? _value.extensionEligible
           // ignore: cast_nullable_to_non_nullable
           : extensionEligible as bool,
+      extensionDetails: extensionDetails == const $CopyWithPlaceholder()
+          ? _value.extensionDetails
+          // ignore: cast_nullable_to_non_nullable
+          : extensionDetails as GetSubscriptionResponseExtensionDetails?,
       subscriptionId: subscriptionId == const $CopyWithPlaceholder() || subscriptionId == null
           ? _value.subscriptionId
           // ignore: cast_nullable_to_non_nullable
@@ -370,6 +385,12 @@ GetSubscriptionResponse _$GetSubscriptionResponseFromJson(
       canceled: $checkedConvert('canceled', (v) => v as bool),
       pauseAllowed: $checkedConvert('pause_allowed', (v) => v as bool),
       extensionEligible: $checkedConvert('extension_eligible', (v) => v as bool),
+      extensionDetails: $checkedConvert(
+        'extension_details',
+        (v) => v == null
+            ? null
+            : GetSubscriptionResponseExtensionDetails.fromJson(v as Map<String, dynamic>),
+      ),
       subscriptionId: $checkedConvert('subscription_id', (v) => v as String),
       orderCurrency: $checkedConvert('order_currency', (v) => v as String?),
       orderNetAmount: $checkedConvert('order_net_amount', (v) => v as String?),
@@ -409,6 +430,7 @@ GetSubscriptionResponse _$GetSubscriptionResponseFromJson(
     'portalUrl': 'portal_url',
     'pauseAllowed': 'pause_allowed',
     'extensionEligible': 'extension_eligible',
+    'extensionDetails': 'extension_details',
     'subscriptionId': 'subscription_id',
     'orderCurrency': 'order_currency',
     'orderNetAmount': 'order_net_amount',
@@ -436,6 +458,7 @@ Map<String, dynamic> _$GetSubscriptionResponseToJson(GetSubscriptionResponse ins
       'canceled': instance.canceled,
       'pause_allowed': instance.pauseAllowed,
       'extension_eligible': instance.extensionEligible,
+      'extension_details': ?instance.extensionDetails?.toJson(),
       'subscription_id': instance.subscriptionId,
       'order_currency': ?instance.orderCurrency,
       'order_net_amount': ?instance.orderNetAmount,

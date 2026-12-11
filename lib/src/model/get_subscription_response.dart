@@ -6,6 +6,7 @@
 import 'package:vpn_api/src/model/subscription_config_response_plans_inner_extra_duration.dart';
 import 'package:vpn_api/src/model/get_subscription_response_order_summary.dart';
 import 'package:vpn_api/src/model/get_subscription_response_duration.dart';
+import 'package:vpn_api/src/model/get_subscription_response_extension_details.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -50,6 +51,8 @@ class GetSubscriptionResponse {
     required this.pauseAllowed,
 
     required this.extensionEligible,
+
+    this.extensionDetails,
 
     required this.subscriptionId,
 
@@ -113,6 +116,9 @@ class GetSubscriptionResponse {
   @JsonKey(name: r'extension_eligible', required: true, includeIfNull: false)
   final bool extensionEligible;
 
+  @JsonKey(name: r'extension_details', required: false, includeIfNull: false)
+  final GetSubscriptionResponseExtensionDetails? extensionDetails;
+
   @JsonKey(name: r'subscription_id', required: true, includeIfNull: false)
   final String subscriptionId;
 
@@ -156,6 +162,7 @@ class GetSubscriptionResponse {
           other.canceled == canceled &&
           other.pauseAllowed == pauseAllowed &&
           other.extensionEligible == extensionEligible &&
+          other.extensionDetails == extensionDetails &&
           other.subscriptionId == subscriptionId &&
           other.orderCurrency == orderCurrency &&
           other.orderNetAmount == orderNetAmount &&
@@ -182,6 +189,7 @@ class GetSubscriptionResponse {
       canceled.hashCode +
       pauseAllowed.hashCode +
       extensionEligible.hashCode +
+      (extensionDetails == null ? 0 : extensionDetails.hashCode) +
       subscriptionId.hashCode +
       (orderCurrency == null ? 0 : orderCurrency.hashCode) +
       (orderNetAmount == null ? 0 : orderNetAmount.hashCode) +
