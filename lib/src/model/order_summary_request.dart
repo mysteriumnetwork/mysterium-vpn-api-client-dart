@@ -27,6 +27,8 @@ class OrderSummaryRequest {
     required this.planId,
 
     this.couponCode,
+
+    this.gateway,
   });
 
   @JsonKey(name: r'intent', required: false, includeIfNull: false)
@@ -44,6 +46,9 @@ class OrderSummaryRequest {
   @JsonKey(name: r'coupon_code', required: false, includeIfNull: false)
   final String? couponCode;
 
+  @JsonKey(name: r'gateway', required: false, includeIfNull: false)
+  final String? gateway;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -52,7 +57,8 @@ class OrderSummaryRequest {
           other.country == country &&
           other.state == state &&
           other.planId == planId &&
-          other.couponCode == couponCode;
+          other.couponCode == couponCode &&
+          other.gateway == gateway;
 
   @override
   int get hashCode =>
@@ -60,7 +66,8 @@ class OrderSummaryRequest {
       country.hashCode +
       (state == null ? 0 : state.hashCode) +
       planId.hashCode +
-      (couponCode == null ? 0 : couponCode.hashCode);
+      (couponCode == null ? 0 : couponCode.hashCode) +
+      (gateway == null ? 0 : gateway.hashCode);
 
   factory OrderSummaryRequest.fromJson(Map<String, dynamic> json) =>
       _$OrderSummaryRequestFromJson(json);
