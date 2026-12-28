@@ -39,6 +39,8 @@ export 'package:vpn_api/src/model/connection_config_regions_query.dart';
 export 'package:vpn_api/src/model/connection_config_regions_response.dart';
 export 'package:vpn_api/src/model/connection_config_request_query.dart';
 export 'package:vpn_api/src/model/connection_config_response.dart';
+export 'package:vpn_api/src/model/connection_info_response.dart';
+export 'package:vpn_api/src/model/connection_info_response_location.dart';
 export 'package:vpn_api/src/model/connection_killed_message.dart';
 export 'package:vpn_api/src/model/connection_location.dart';
 export 'package:vpn_api/src/model/connection_location_city.dart';

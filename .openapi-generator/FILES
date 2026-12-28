@@ -19,6 +19,8 @@ doc/ConnectionConfigRegionsQuery.md
 doc/ConnectionConfigRegionsResponse.md
 doc/ConnectionConfigRequestQuery.md
 doc/ConnectionConfigResponse.md
+doc/ConnectionInfoResponse.md
+doc/ConnectionInfoResponseLocation.md
 doc/ConnectionKilledMessage.md
 doc/ConnectionLocation.md
 doc/ConnectionLocationCity.md
@@ -172,6 +174,8 @@ lib/src/model/connection_config_regions_query.dart
 lib/src/model/connection_config_regions_response.dart
 lib/src/model/connection_config_request_query.dart
 lib/src/model/connection_config_response.dart
+lib/src/model/connection_info_response.dart
+lib/src/model/connection_info_response_location.dart
 lib/src/model/connection_killed_message.dart
 lib/src/model/connection_location.dart
 lib/src/model/connection_location_city.dart

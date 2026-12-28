@@ -81,6 +81,7 @@ Class | Method | HTTP request | Description
 [*Connection*](doc/Connection.md) | [**connectVless**](doc/Connection.md#connectvless) | **POST** /connection/connect-vless | Get VLESS configuration
 [*Connection*](doc/Connection.md) | [**connectionConfig**](doc/Connection.md#connectionconfig) | **GET** /connection/config | Get connection options
 [*Connection*](doc/Connection.md) | [**connectionConfigRegions**](doc/Connection.md#connectionconfigregions) | **GET** /connection/config/regions | Get connection region options
+[*Connection*](doc/Connection.md) | [**connectionInfo**](doc/Connection.md#connectioninfo) | **GET** /connection/info | Get the state and current exit of this device&#39;s connection
 [*Connection*](doc/Connection.md) | [**connectionLocations**](doc/Connection.md#connectionlocations) | **GET** /connection/config/locations | Get connection locations
 [*Connection*](doc/Connection.md) | [**disconnect**](doc/Connection.md#disconnect) | **GET** /connection/disconnect | Disconnect from the current Wireguard connection
 [*Connection*](doc/Connection.md) | [**disconnectAll**](doc/Connection.md#disconnectall) | **GET** /connection/disconnect-all | Disconnect all Wireguard connections
@@ -142,6 +143,8 @@ Class | Method | HTTP request | Description
  - [ConnectionConfigRegionsResponse](doc/ConnectionConfigRegionsResponse.md)
  - [ConnectionConfigRequestQuery](doc/ConnectionConfigRequestQuery.md)
  - [ConnectionConfigResponse](doc/ConnectionConfigResponse.md)
+ - [ConnectionInfoResponse](doc/ConnectionInfoResponse.md)
+ - [ConnectionInfoResponseLocation](doc/ConnectionInfoResponseLocation.md)
  - [ConnectionKilledMessage](doc/ConnectionKilledMessage.md)
  - [ConnectionLocation](doc/ConnectionLocation.md)
  - [ConnectionLocationCity](doc/ConnectionLocationCity.md)

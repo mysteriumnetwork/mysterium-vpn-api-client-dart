@@ -13,6 +13,8 @@ import 'package:vpn_api/src/model/connection_config_regions_query.dart';
 import 'package:vpn_api/src/model/connection_config_regions_response.dart';
 import 'package:vpn_api/src/model/connection_config_request_query.dart';
 import 'package:vpn_api/src/model/connection_config_response.dart';
+import 'package:vpn_api/src/model/connection_info_response.dart';
+import 'package:vpn_api/src/model/connection_info_response_location.dart';
 import 'package:vpn_api/src/model/connection_killed_message.dart';
 import 'package:vpn_api/src/model/connection_location.dart';
 import 'package:vpn_api/src/model/connection_location_city.dart';
@@ -170,6 +172,10 @@ ReturnType deserialize<ReturnType, BaseType>(
       return ConnectionConfigRequestQuery.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ConnectionConfigResponse':
       return ConnectionConfigResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'ConnectionInfoResponse':
+      return ConnectionInfoResponse.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'ConnectionInfoResponseLocation':
+      return ConnectionInfoResponseLocation.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ConnectionKilledMessage':
       return ConnectionKilledMessage.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ConnectionLocation':

@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**connectVless**](Connection.md#connectvless) | **POST** /connection/connect-vless | Get VLESS configuration
 [**connectionConfig**](Connection.md#connectionconfig) | **GET** /connection/config | Get connection options
 [**connectionConfigRegions**](Connection.md#connectionconfigregions) | **GET** /connection/config/regions | Get connection region options
+[**connectionInfo**](Connection.md#connectioninfo) | **GET** /connection/info | Get the state and current exit of this device&#39;s connection
 [**connectionLocations**](Connection.md#connectionlocations) | **GET** /connection/config/locations | Get connection locations
 [**disconnect**](Connection.md#disconnect) | **GET** /connection/disconnect | Disconnect from the current Wireguard connection
 [**disconnectAll**](Connection.md#disconnectall) | **GET** /connection/disconnect-all | Disconnect all Wireguard connections
@@ -261,6 +262,45 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ConnectionConfigRegionsResponse**](ConnectionConfigRegionsResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **connectionInfo**
+> ConnectionInfoResponse connectionInfo()
+
+Get the state and current exit of this device's connection
+
+The device is taken from the session. Any error, such as code gateway_unavailable, says nothing about the connection: keep the last known state.
+
+### Example
+```dart
+import 'package:vpn_api/api.dart';
+
+final api = VpnApi().getConnection();
+
+try {
+    final response = api.connectionInfo();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling Connection->connectionInfo: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ConnectionInfoResponse**](ConnectionInfoResponse.md)
 
 ### Authorization
 
