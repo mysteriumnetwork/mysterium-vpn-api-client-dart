@@ -13,6 +13,8 @@ abstract class _$OrderSummaryResponseCWProxy {
 
   OrderSummaryResponse itemSubtotal(String itemSubtotal);
 
+  OrderSummaryResponse monthlyPrice(String? monthlyPrice);
+
   OrderSummaryResponse taxRate(String taxRate);
 
   OrderSummaryResponse taxName(String taxName);
@@ -45,6 +47,7 @@ abstract class _$OrderSummaryResponseCWProxy {
     String currency,
     String itemName,
     String itemSubtotal,
+    String? monthlyPrice,
     String taxRate,
     String taxName,
     String taxSubtotal,
@@ -73,6 +76,9 @@ class _$OrderSummaryResponseCWProxyImpl implements _$OrderSummaryResponseCWProxy
 
   @override
   OrderSummaryResponse itemSubtotal(String itemSubtotal) => call(itemSubtotal: itemSubtotal);
+
+  @override
+  OrderSummaryResponse monthlyPrice(String? monthlyPrice) => call(monthlyPrice: monthlyPrice);
 
   @override
   OrderSummaryResponse taxRate(String taxRate) => call(taxRate: taxRate);
@@ -121,6 +127,7 @@ class _$OrderSummaryResponseCWProxyImpl implements _$OrderSummaryResponseCWProxy
     Object? currency = const $CopyWithPlaceholder(),
     Object? itemName = const $CopyWithPlaceholder(),
     Object? itemSubtotal = const $CopyWithPlaceholder(),
+    Object? monthlyPrice = const $CopyWithPlaceholder(),
     Object? taxRate = const $CopyWithPlaceholder(),
     Object? taxName = const $CopyWithPlaceholder(),
     Object? taxSubtotal = const $CopyWithPlaceholder(),
@@ -145,6 +152,10 @@ class _$OrderSummaryResponseCWProxyImpl implements _$OrderSummaryResponseCWProxy
           ? _value.itemSubtotal
           // ignore: cast_nullable_to_non_nullable
           : itemSubtotal as String,
+      monthlyPrice: monthlyPrice == const $CopyWithPlaceholder()
+          ? _value.monthlyPrice
+          // ignore: cast_nullable_to_non_nullable
+          : monthlyPrice as String?,
       taxRate: taxRate == const $CopyWithPlaceholder() || taxRate == null
           ? _value.taxRate
           // ignore: cast_nullable_to_non_nullable
@@ -229,6 +240,7 @@ OrderSummaryResponse _$OrderSummaryResponseFromJson(Map<String, dynamic> json) =
       currency: $checkedConvert('currency', (v) => v as String),
       itemName: $checkedConvert('item_name', (v) => v as String),
       itemSubtotal: $checkedConvert('item_subtotal', (v) => v as String),
+      monthlyPrice: $checkedConvert('monthly_price', (v) => v as String?),
       taxRate: $checkedConvert('tax_rate', (v) => v as String),
       taxName: $checkedConvert('tax_name', (v) => v as String),
       taxSubtotal: $checkedConvert('tax_subtotal', (v) => v as String),
@@ -251,6 +263,7 @@ OrderSummaryResponse _$OrderSummaryResponseFromJson(Map<String, dynamic> json) =
   fieldKeyMap: const {
     'itemName': 'item_name',
     'itemSubtotal': 'item_subtotal',
+    'monthlyPrice': 'monthly_price',
     'taxRate': 'tax_rate',
     'taxName': 'tax_name',
     'taxSubtotal': 'tax_subtotal',
@@ -269,6 +282,7 @@ Map<String, dynamic> _$OrderSummaryResponseToJson(OrderSummaryResponse instance)
       'currency': instance.currency,
       'item_name': instance.itemName,
       'item_subtotal': instance.itemSubtotal,
+      'monthly_price': ?instance.monthlyPrice,
       'tax_rate': instance.taxRate,
       'tax_name': instance.taxName,
       'tax_subtotal': instance.taxSubtotal,

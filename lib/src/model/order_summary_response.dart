@@ -24,6 +24,8 @@ class OrderSummaryResponse {
 
     required this.itemSubtotal,
 
+    this.monthlyPrice,
+
     required this.taxRate,
 
     required this.taxName,
@@ -53,6 +55,9 @@ class OrderSummaryResponse {
 
   @JsonKey(name: r'item_subtotal', required: true, includeIfNull: false)
   final String itemSubtotal;
+
+  @JsonKey(name: r'monthly_price', required: false, includeIfNull: false)
+  final String? monthlyPrice;
 
   @JsonKey(name: r'tax_rate', required: true, includeIfNull: false)
   final String taxRate;
@@ -91,6 +96,7 @@ class OrderSummaryResponse {
           other.currency == currency &&
           other.itemName == itemName &&
           other.itemSubtotal == itemSubtotal &&
+          other.monthlyPrice == monthlyPrice &&
           other.taxRate == taxRate &&
           other.taxName == taxName &&
           other.taxSubtotal == taxSubtotal &&
@@ -107,6 +113,7 @@ class OrderSummaryResponse {
       currency.hashCode +
       itemName.hashCode +
       itemSubtotal.hashCode +
+      (monthlyPrice == null ? 0 : monthlyPrice.hashCode) +
       taxRate.hashCode +
       taxName.hashCode +
       taxSubtotal.hashCode +
