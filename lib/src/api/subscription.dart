@@ -504,11 +504,10 @@ class Subscription {
     );
   }
 
-  /// Preview order summary breakdown
+  /// Preview order summary breakdown for changing or extending the active subscription
   ///
   ///
   /// Parameters:
-  /// * [id]
   /// * [planId]
   /// * [currency]
   /// * [couponCode]
@@ -522,7 +521,6 @@ class Subscription {
   /// Returns a [Future] containing a [Response] with a [OrderSummaryResponse] as data
   /// Throws [DioException] if API call or serialization fails
   Future<Response<OrderSummaryResponse>> orderUpdateSummary({
-    required String id,
     required String planId,
     String? currency,
     String? couponCode,
@@ -533,12 +531,7 @@ class Subscription {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-    final _path = r'/subscription/{id}/order-summary'.replaceAll(
-      '{'
-      r'id'
-      '}',
-      Uri.encodeComponent(id.toString()),
-    );
+    final _path = r'/subscription/upgrade-summary';
     final _options = Options(
       method: r'GET',
       headers: <String, dynamic>{...?headers},

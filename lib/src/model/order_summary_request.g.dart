@@ -17,6 +17,8 @@ abstract class _$OrderSummaryRequestCWProxy {
 
   OrderSummaryRequest couponCode(String? couponCode);
 
+  OrderSummaryRequest gateway(String? gateway);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `OrderSummaryRequest(...).copyWith.fieldName(value)`.
@@ -31,6 +33,7 @@ abstract class _$OrderSummaryRequestCWProxy {
     String? state,
     String planId,
     String? couponCode,
+    String? gateway,
   });
 }
 
@@ -56,6 +59,9 @@ class _$OrderSummaryRequestCWProxyImpl implements _$OrderSummaryRequestCWProxy {
   @override
   OrderSummaryRequest couponCode(String? couponCode) => call(couponCode: couponCode);
 
+  @override
+  OrderSummaryRequest gateway(String? gateway) => call(gateway: gateway);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `OrderSummaryRequest(...).copyWith.fieldName(value)`.
@@ -71,6 +77,7 @@ class _$OrderSummaryRequestCWProxyImpl implements _$OrderSummaryRequestCWProxy {
     Object? state = const $CopyWithPlaceholder(),
     Object? planId = const $CopyWithPlaceholder(),
     Object? couponCode = const $CopyWithPlaceholder(),
+    Object? gateway = const $CopyWithPlaceholder(),
   }) {
     return OrderSummaryRequest(
       intent: intent == const $CopyWithPlaceholder()
@@ -93,6 +100,10 @@ class _$OrderSummaryRequestCWProxyImpl implements _$OrderSummaryRequestCWProxy {
           ? _value.couponCode
           // ignore: cast_nullable_to_non_nullable
           : couponCode as String?,
+      gateway: gateway == const $CopyWithPlaceholder()
+          ? _value.gateway
+          // ignore: cast_nullable_to_non_nullable
+          : gateway as String?,
     );
   }
 }
@@ -117,6 +128,7 @@ OrderSummaryRequest _$OrderSummaryRequestFromJson(Map<String, dynamic> json) =>
         state: $checkedConvert('state', (v) => v as String?),
         planId: $checkedConvert('plan_id', (v) => v as String),
         couponCode: $checkedConvert('coupon_code', (v) => v as String?),
+        gateway: $checkedConvert('gateway', (v) => v as String?),
       );
       return val;
     }, fieldKeyMap: const {'planId': 'plan_id', 'couponCode': 'coupon_code'});
@@ -127,4 +139,5 @@ Map<String, dynamic> _$OrderSummaryRequestToJson(OrderSummaryRequest instance) =
   'state': ?instance.state,
   'plan_id': instance.planId,
   'coupon_code': ?instance.couponCode,
+  'gateway': ?instance.gateway,
 };

@@ -110,7 +110,7 @@ Class | Method | HTTP request | Description
 [*Subscription*](doc/Subscription.md) | [**initExtensionPrimerSession**](doc/Subscription.md#initextensionprimersession) | **POST** /subscription/extension/{id}/primer/session | Open a Primer checkout session that pays the extension&#39;s invoice
 [*Subscription*](doc/Subscription.md) | [**invoices**](doc/Subscription.md#invoices) | **POST** /subscription/invoices | Get invoices list with pagination
 [*Subscription*](doc/Subscription.md) | [**orderSummary**](doc/Subscription.md#ordersummary) | **POST** /subscription/order-summary | Preview order summary breakdown
-[*Subscription*](doc/Subscription.md) | [**orderUpdateSummary**](doc/Subscription.md#orderupdatesummary) | **GET** /subscription/{id}/order-summary | Preview order summary breakdown
+[*Subscription*](doc/Subscription.md) | [**orderUpdateSummary**](doc/Subscription.md#orderupdatesummary) | **GET** /subscription/upgrade-summary | Preview order summary breakdown for changing or extending the active subscription
 [*Subscription*](doc/Subscription.md) | [**pause**](doc/Subscription.md#pause) | **POST** /subscription/pause | Pause subscription
 [*Subscription*](doc/Subscription.md) | [**pauseDurations**](doc/Subscription.md#pausedurations) | **GET** /subscription/pause-durations | List pause durations
 [*Subscription*](doc/Subscription.md) | [**plan**](doc/Subscription.md#plan) | **GET** /subscription/plan | Get plan of subscription

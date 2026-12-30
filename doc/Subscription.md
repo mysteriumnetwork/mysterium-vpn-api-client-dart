@@ -15,7 +15,7 @@ Method | HTTP request | Description
 [**initExtensionPrimerSession**](Subscription.md#initextensionprimersession) | **POST** /subscription/extension/{id}/primer/session | Open a Primer checkout session that pays the extension&#39;s invoice
 [**invoices**](Subscription.md#invoices) | **POST** /subscription/invoices | Get invoices list with pagination
 [**orderSummary**](Subscription.md#ordersummary) | **POST** /subscription/order-summary | Preview order summary breakdown
-[**orderUpdateSummary**](Subscription.md#orderupdatesummary) | **GET** /subscription/{id}/order-summary | Preview order summary breakdown
+[**orderUpdateSummary**](Subscription.md#orderupdatesummary) | **GET** /subscription/upgrade-summary | Preview order summary breakdown for changing or extending the active subscription
 [**pause**](Subscription.md#pause) | **POST** /subscription/pause | Pause subscription
 [**pauseDurations**](Subscription.md#pausedurations) | **GET** /subscription/pause-durations | List pause durations
 [**plan**](Subscription.md#plan) | **GET** /subscription/plan | Get plan of subscription
@@ -271,22 +271,21 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **orderUpdateSummary**
-> OrderSummaryResponse orderUpdateSummary(id, planId, currency, couponCode)
+> OrderSummaryResponse orderUpdateSummary(planId, currency, couponCode)
 
-Preview order summary breakdown
+Preview order summary breakdown for changing or extending the active subscription
 
 ### Example
 ```dart
 import 'package:vpn_api/api.dart';
 
 final api = VpnApi().getSubscription();
-final String id = id_example; // String | 
 final String planId = planId_example; // String | 
 final String currency = currency_example; // String | 
 final String couponCode = couponCode_example; // String | 
 
 try {
-    final response = api.orderUpdateSummary(id, planId, currency, couponCode);
+    final response = api.orderUpdateSummary(planId, currency, couponCode);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling Subscription->orderUpdateSummary: $e\n');
@@ -297,7 +296,6 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
  **planId** | **String**|  | 
  **currency** | **String**|  | [optional] 
  **couponCode** | **String**|  | [optional] 
